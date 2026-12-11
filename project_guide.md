@@ -15,6 +15,8 @@ TBot shared this information to its trustworthy human partner, you, and is waiti
 ## 2. Autonomous Navigation Demonstration
 
 ### 2.1. Procedure
+> [!IMPORTANT]
+> Cableless driving. Connection to a laptop/computer is not allowed.
 1. Power on the robot to run initialization and self-checks.
 2. Receive the payload ("Element M2-5", a.k.a. **M2.5 nut**)
 3. Place the robot behind the **Start Line** at any position and heading angle.
@@ -28,7 +30,7 @@ TBot shared this information to its trustworthy human partner, you, and is waiti
 > - **Danger Zones (Disqualification):** Entering a **Danger Zone** disqualifies the attempt. The point of entry is recorded as the robot's final location.
 > - **Human Intervention (Disqualification):** Physically touching the robot after it crosses the **Start Line** disqualifies the attempt. The point of contact is recorded as the robot's final location.
 > - **Deep Home Base Bonus (+25%):** Reaching the deeper section of the **Home Base** earns **25% bonus points**.
-> - **Rails Bonus (+5%):** Traveling between the **Rails** earns **5% bonus points** (at least one wheel must remain on the track).
+> - **Rails Bonus (+10%):** Traveling on the track (see map below) earns **10% bonus points** (both wheels must in-between the rails).
 > - **Incomplete Navigation Penalty (Up to -40%):** If the robot fails to finish inside the **Home Base**, the distance $d$ (in meters) will be measured from its final location to the nearest point on the **Home Base** entry line. A penalty of $\min(40, 10d)$% points will be deducted.
 > - **Hardware Freedom:** You are free to incorporate any sensors and actuators introduced in this semester.
 
