@@ -30,7 +30,7 @@ TBot shared this information to its trustworthy human partner, you, and is waiti
 > - **Success Criteria:** A trial is successful if the robot terminates inside the **Home Base** (see map below).
 > - **Danger Zones (Disqualification):** Entering a **Danger Zone** disqualifies the attempt. The point of entry is recorded as the robot's final location.
 > - **Human Intervention (Disqualification):** Physically touching the robot after it crosses the **Start Line** disqualifies the attempt. The point of contact is recorded as the robot's final location.
-> - **Deep Home Base Bonus (+25%):** Reaching the deeper section of the **Home Base** earns **25% bonus points**.
+> - **Deep Home Base Bonus (+25%):** Reaching the deeper section of the **Home Base** without any collisions earns **25% bonus points**.
 > - **Rails Bonus (+10%):** Traveling on the track (see map below) earns **10% bonus points** (both wheels must in-between the rails).
 > - **Incomplete Navigation Penalty (Up to -40%):** If the robot fails to finish inside the **Home Base**, the distance $d$ (in meters) will be measured from its final location to the nearest point on the **Home Base** entry line. A penalty of $\min(40, 10d)$% points will be deducted.
 > - **Hardware Freedom:** You are free to incorporate any sensors and actuators introduced in this semester.
@@ -60,29 +60,34 @@ Wire all electrical and electronic components cleanly and reliably.
 - **(+5% Bonus) Sensor Fusion Formulation:** Fuse IMU measurements with wheel encoder data, and explain your sensor fusion approach using formal mathematical notation.
 
 ### 3.4. Software & Control (50% Base + 20% Bonus)
-#### 3.4.1. (12%) Initialization (System Check)
-- **(6%) Sensor Verification:** On power-up, verify that all active sensors are functional:
+#### 3.4.1. (10%) Initialization (System Check)
+- **(4%) Sensor Verification:** On power-up, verify that all active sensors are functional:
   - Check battery level, terminate execution uf battery is lower than 6.8 V.
   - Tactile button GPIO reads its configured default resting logic level (`0` for `PULL_DOWN`, `1` for `PULL_UP`).
   - Ultrasonic sensor (if used) returns a valid, non-zero distance reading.
   - IMU (if used) returns reasonable motion data.
-- **(6%) Actuator Verification:** Verify that all active actuators respond properly:
+- **(4%) Actuator Verification:** Verify that all active actuators respond properly:
   - Rotate the mobile base exactly $90^\circ$ CW or CCW in place, then rotate it back to its original heading (this simultaneously verifies encoder feedback).
   - Rotate the servo (if used) exactly $90^\circ$ CW or CCW, then return it to its starting angle.
-- **Completion Signal:** If all checks pass, blink all status LEDs simultaneously at 5 Hz for 2 seconds, then automatically transition into `PAUSE` mode.
+- **(2%) Completion Signal:** If all checks pass, blink all status LEDs simultaneously at 5 Hz for 2 seconds, then automatically transition into `PAUSE` mode.
 
 > [!WARNING]
 > If any initialization check fails, the robot **must not** proceed to active navigation.
 
 #### 3.4.2. (3%) When `PAUSE` mode is activated:
-- **(1%)** Stop all actuators immediately.
+- **(1%)** Pause all actuators immediately.
 - **(1%)** Modulate the $\color{green}\text{green}$ LED with a breathing/fading effect at 1 Hz (allocating equal duration to fade-in and fade-out cycles).
 - **(1%)** Transition to `WORK` mode the moment the tactile button is **released**.
   
-#### 3.4.3. (30%) When `WORK` mode is activated:
-- **(1%)** Keep the $\color{green}\text{green}$ LED solidly lit.
-- **(30%)** Compute appropriate velocity commands from sensor feedback to navigate toward the goal.
+#### 3.4.3. (32%) When `WORK` mode is activated:
+- **(23%)** Compute appropriate velocity commands from sensor feedback to navigate toward the goal.
 - **(1%)** Transition back to `PAUSE` mode the moment the tactile button is **released**.
+- **(8%)** Adjust status LED brightness and system behavior dynamically based on battery voltage during `WORK` mode:
+  - **$\ge 8.4\text{ V}$:** $\color{green}\text{green}$ LED at 100% brightness ($\color{red}\text{red}$ LED off).
+  - **$7.4\text{ V}$ to $8.4\text{ V}$:** $\color{green}\text{green}$ LED scales from 50% to 100% brightness; $\color{red}\text{red}$ LED scales from 50% to 0% brightness.
+  - **$6.4\text{ V}$ to $7.4\text{ V}$:** $\color{green}\text{green}$ LED scales from 0% to 50% brightness; $\color{red}\text{red}$ LED scales from 100% to 50% brightness.
+  - **$< 6.4\text{ V}$:** Safely shut down the robot/system.
+
 > [!IMPORTANT]
 > Control the robot using velocity commands **ONLY**.
 
@@ -90,11 +95,6 @@ Wire all electrical and electronic components cleanly and reliably.
 - Terminate navigation when the robot determines it has reached the destination, and illuminate a solid $\color{purple}\text{purple}$ LED to indicate completion.
 
 #### 3.4.5. (+5% Bonus) Battery Voltage Monitoring
-Adjust status LED brightness and system behavior dynamically based on battery voltage during `WORK` mode:
-- **$\ge 8.4\text{ V}$:** $\color{green}\text{green}$ LED at 100% brightness ($\color{red}\text{red}$ LED off).
-- **$7.4\text{ V}$ to $8.4\text{ V}$:** $\color{green}\text{green}$ LED scales from 50% to 100% brightness; $\color{red}\text{red}$ LED scales from 50% to 0% brightness.
-- **$6.4\text{ V}$ to $7.4\text{ V}$:** $\color{green}\text{green}$ LED scales from 0% to 50% brightness; $\color{red}\text{red}$ LED scales from 100% to 50% brightness.
-- **$< 6.4\text{ V}$:** Safely shut down the robot/system.
 
 #### 3.4.6. (+10% Bonus) Sensor Fusion Implementation
 - Implement your sensor fusion algorithm in code to improve state estimation during navigation.
