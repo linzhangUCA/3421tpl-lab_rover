@@ -17,6 +17,7 @@ TBot shared this information to its trustworthy human partner, you, and is waiti
 ### 2.1. Procedure
 > [!IMPORTANT]
 > Cableless driving. Connection to a laptop/computer is not allowed.
+
 1. Power on the robot to run initialization and self-checks.
 2. Receive the payload ("Element M2-5", a.k.a. **M2.5 nut**)
 3. Place the robot behind the **Start Line** at any position and heading angle.
@@ -59,12 +60,13 @@ Wire all electrical and electronic components cleanly and reliably.
 - **(+5% Bonus) Sensor Fusion Formulation:** Fuse IMU measurements with wheel encoder data, and explain your sensor fusion approach using formal mathematical notation.
 
 ### 3.4. Software & Control (50% Base + 20% Bonus)
-#### 3.4.1. (10%) Initialization (System Check)
-- **(3%) Sensor Verification:** On power-up, verify that all active sensors are functional:
+#### 3.4.1. (12%) Initialization (System Check)
+- **(6%) Sensor Verification:** On power-up, verify that all active sensors are functional:
+  - Check battery level, terminate execution uf battery is lower than 6.8 V.
   - Tactile button GPIO reads its configured default resting logic level (`0` for `PULL_DOWN`, `1` for `PULL_UP`).
   - Ultrasonic sensor (if used) returns a valid, non-zero distance reading.
   - IMU (if used) returns reasonable motion data.
-- **(7%) Actuator Verification:** Verify that all active actuators respond properly:
+- **(6%) Actuator Verification:** Verify that all active actuators respond properly:
   - Rotate the mobile base exactly $90^\circ$ CW or CCW in place, then rotate it back to its original heading (this simultaneously verifies encoder feedback).
   - Rotate the servo (if used) exactly $90^\circ$ CW or CCW, then return it to its starting angle.
 - **Completion Signal:** If all checks pass, blink all status LEDs simultaneously at 5 Hz for 2 seconds, then automatically transition into `PAUSE` mode.
@@ -77,15 +79,17 @@ Wire all electrical and electronic components cleanly and reliably.
 - **(1%)** Modulate the $\color{green}\text{green}$ LED with a breathing/fading effect at 1 Hz (allocating equal duration to fade-in and fade-out cycles).
 - **(1%)** Transition to `WORK` mode the moment the tactile button is **released**.
   
-#### 3.4.3. (32%) When `WORK` mode is activated:
+#### 3.4.3. (30%) When `WORK` mode is activated:
 - **(1%)** Keep the $\color{green}\text{green}$ LED solidly lit.
 - **(30%)** Compute appropriate velocity commands from sensor feedback to navigate toward the goal.
 - **(1%)** Transition back to `PAUSE` mode the moment the tactile button is **released**.
+> [!IMPORTANT]
+> Control the robot using velocity commands **ONLY**.
 
 #### 3.4.4. (5%) Goal Termination
 - Terminate navigation when the robot determines it has reached the destination, and illuminate a solid $\color{purple}\text{purple}$ LED to indicate completion.
 
-#### 3.4.5. (+10% Bonus) Battery Voltage Monitoring
+#### 3.4.5. (+5% Bonus) Battery Voltage Monitoring
 Adjust status LED brightness and system behavior dynamically based on battery voltage during `WORK` mode:
 - **$\ge 8.4\text{ V}$:** $\color{green}\text{green}$ LED at 100% brightness ($\color{red}\text{red}$ LED off).
 - **$7.4\text{ V}$ to $8.4\text{ V}$:** $\color{green}\text{green}$ LED scales from 50% to 100% brightness; $\color{red}\text{red}$ LED scales from 50% to 0% brightness.
