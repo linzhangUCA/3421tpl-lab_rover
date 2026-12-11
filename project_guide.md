@@ -94,8 +94,6 @@ Wire all electrical and electronic components cleanly and reliably.
 #### 3.4.4. (5%) Goal Termination
 - Terminate navigation when the robot determines it has reached the destination, and illuminate a solid $\color{purple}\text{purple}$ LED to indicate completion.
 
-#### 3.4.5. (+5% Bonus) Battery Voltage Monitoring
-
 #### 3.4.6. (+10% Bonus) Sensor Fusion Implementation
 - Implement your sensor fusion algorithm in code to improve state estimation during navigation.
 
